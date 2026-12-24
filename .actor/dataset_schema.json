@@ -1,0 +1,33 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": { "type": "string", "title": "Action" },
+      "fileName": { "type": "string", "title": "File Name" },
+      "format": { "type": "string", "title": "Format" },
+      "mimeType": { "type": "string", "title": "MIME Type" },
+      "sizeBytes": { "type": "integer", "title": "Size (Bytes)" },
+      "downloadUrl": { "type": "string", "title": "Download URL" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Generated Visual Assets",
+      "transformation": {
+        "fields": ["action", "fileName", "format", "mimeType", "sizeBytes", "downloadUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "action": { "label": "Tool Action", "format": "text" },
+          "fileName": { "label": "File Name", "format": "text" },
+          "format": { "label": "Format", "format": "text" },
+          "mimeType": { "label": "MIME Type", "format": "text" },
+          "sizeBytes": { "label": "Bytes", "format": "number" },
+          "downloadUrl": { "label": "Download URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

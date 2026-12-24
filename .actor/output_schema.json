@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ImageForge MCP Output",
+  "description": "Links to the image telemetry dataset and rendered PNG/WebP/JPEG/AVIF/SVG artifacts in the default key-value store.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Summary Dataset",
+      "description": "Structured dimensions, format, byte-savings telemetry, and download URLs for generated visual assets.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "artifacts": {
+      "type": "string",
+      "title": "Generated Visual Files (Key-Value Store)",
+      "description": "Rendered images, OG social cards, QR codes, and retail/shipping barcodes stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+    }
+  }
+}
