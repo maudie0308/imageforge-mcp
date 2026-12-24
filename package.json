@@ -1,0 +1,41 @@
+{
+  "name": "imageforge-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/src/main.js",
+    "start:mcp": "MCP_SERVER_MODE=1 node dist/src/main.js",
+    "test": "tsx --test tests/imageforge.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "apify": "^3.8.0",
+    "bwip-js": "^4.6.0",
+    "express": "^5.3.0",
+    "ipaddr.js": "^2.2.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.43",
+    "@types/qrcode": "^1.5.5",
+    "jsqr": "^1.4.0",
+    "prettier": "^3.5.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "basic-ftp": "6.2.7",
+    "css-what": "8.1.0",
+    "parse5": "8.1.1",
+    "minimatch": "11.0.22"
+  }
+}

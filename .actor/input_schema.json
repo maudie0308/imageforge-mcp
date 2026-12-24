@@ -1,0 +1,77 @@
+{
+  "title": "ImageForge MCP",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": ["action"],
+  "properties": {
+    "action": {
+      "title": "Action",
+      "description": "Only the selected tool's settings are used.",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "convert_resize_image",
+        "generate_og_card",
+        "generate_qr_code",
+        "generate_barcode",
+        "inspect_image"
+      ],
+      "default": "generate_og_card",
+      "prefill": "generate_og_card"
+    },
+    "convert_resize_image": {
+      "title": "Convert and resize",
+      "description": "Provide one imageBase64 or public imageUrl.",
+      "type": "object",
+      "editor": "json",
+      "prefill": {
+        "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAIAAAAUMWhjAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAMElEQVRIiWNwCZ1JU8QwakHoaBDNHE1FLqMZbeZoUeEyWpqGjlY4LqNVZujgblUAAAaqli6rsnwKAAAAAElFTkSuQmCC",
+        "width": 320,
+        "height": 240,
+        "watermarkText": "Studio",
+        "format": "webp"
+      }
+    },
+    "generate_og_card": {
+      "title": "Open Graph card",
+      "description": "Title, theme, optional author and up to three metrics.",
+      "type": "object",
+      "editor": "json",
+      "prefill": {
+        "title": "The State of Open Data",
+        "subtitle": "What changed in public research this year",
+        "badge": "2026 REPORT",
+        "author": "Field Notes",
+        "theme": "indigo_glow",
+        "metrics": [
+          { "value": "124", "label": "Datasets" },
+          { "value": "32", "label": "Countries" }
+        ],
+        "format": "png"
+      }
+    },
+    "generate_qr_code": {
+      "title": "QR code",
+      "description": "Content, colors and optional caption.",
+      "type": "object",
+      "editor": "json",
+      "prefill": { "content": "https://example.com", "label": "Open the guide", "size": 512 }
+    },
+    "generate_barcode": {
+      "title": "Barcode",
+      "description": "Text and barcode symbology.",
+      "type": "object",
+      "editor": "json",
+      "prefill": { "text": "SKU-2026-42", "bcid": "code128", "format": "svg" }
+    },
+    "inspect_image": {
+      "title": "Image inspection",
+      "description": "Provide one imageBase64 or public imageUrl.",
+      "type": "object",
+      "editor": "json",
+      "prefill": {
+        "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAIAAAAUMWhjAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAMElEQVRIiWNwCZ1JU8QwakHoaBDNHE1FLqMZbeZoUeEyWpqGjlY4LqNVZujgblUAAAaqli6rsnwKAAAAAElFTkSuQmCC"
+      }
+    }
+  }
+}
