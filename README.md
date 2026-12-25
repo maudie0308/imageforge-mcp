@@ -8,7 +8,7 @@
 
 Resize product photos, strip EXIF, add watermarks, make Open Graph covers, and generate QR codes and barcodes from an AI agent or automation. ImageForge runs as an Apify Standby MCP server, a REST service for n8n and Make, or a batch Actor. Rendering uses Sharp, QRCode and bwip-js locally, with no image API key required.
 
-```json
+```jsonc
 {
   "mcpServers": {
     "imageforge": {
