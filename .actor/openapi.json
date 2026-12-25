@@ -1,0 +1,193 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ImageForge MCP API",
+    "version": "1.1.0",
+    "description": "Cloud Image Processing Standby MCP Server & REST API: Sharp WebP/AVIF/PNG/JPEG convert, resize & watermark, 1200x630 OpenGraph social cards, custom QR codes, retail/shipping barcodes, and image inspection."
+  },
+  "servers": [
+    {
+      "url": "https://juicy-attic--imageforge-mcp.apify.actor",
+      "description": "Apify Cloud Standby Server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Server readiness check",
+        "responses": {
+          "200": {
+            "description": "Service is healthy and ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "server": { "type": "string", "example": "imageforge-mcp" },
+                    "version": { "type": "string", "example": "1.0.0" },
+                    "tools": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpEndpoint",
+        "summary": "Model Context Protocol (Streamable HTTP) endpoint",
+        "description": "Stateless Streamable HTTP MCP transport exposing convert_resize_image, generate_og_card, generate_qr_code, generate_barcode, and inspect_image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "JSON-RPC 2.0 MCP response" }
+        }
+      }
+    },
+    "/api/tools/convert_resize_image": {
+      "post": {
+        "operationId": "convertResizeImage",
+        "summary": "Convert, resize, compress, strip EXIF, and watermark images via Sharp",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "imageUrl": { "type": "string" },
+                  "imageBase64": { "type": "string" },
+                  "width": { "type": "integer" },
+                  "height": { "type": "integer" },
+                  "fit": { "type": "string", "enum": ["cover", "contain", "inside", "fill"] },
+                  "format": { "type": "string", "enum": ["webp", "png", "jpeg", "avif"] },
+                  "quality": { "type": "integer", "minimum": 1, "maximum": 100 },
+                  "watermarkText": { "type": "string" },
+                  "includeBase64": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Processed image telemetry and download URL" }
+        }
+      }
+    },
+    "/api/tools/generate_og_card": {
+      "post": {
+        "operationId": "generateOgCard",
+        "summary": "Generate publication-grade 1200x630 OpenGraph & social cover cards",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "subtitle": { "type": "string" },
+                  "badge": { "type": "string" },
+                  "author": { "type": "string" },
+                  "metrics": { "type": "array", "items": { "type": "object" } },
+                  "theme": { "type": "string", "enum": ["slate_pro", "indigo_glow", "emerald_clean", "warm_editorial"] },
+                  "format": { "type": "string", "enum": ["png", "webp", "svg"] },
+                  "width": { "type": "integer", "default": 1200 },
+                  "height": { "type": "integer", "default": 630 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Generated OG card metadata and download URL" }
+        }
+      }
+    },
+    "/api/tools/generate_qr_code": {
+      "post": {
+        "operationId": "generateQrCode",
+        "summary": "Generate custom styled PNG or SVG QR codes with optional caption",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["content"],
+                "properties": {
+                  "content": { "type": "string" },
+                  "format": { "type": "string", "enum": ["png", "svg"] },
+                  "size": { "type": "integer", "default": 512 },
+                  "label": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Generated QR code metadata and download URL" }
+        }
+      }
+    },
+    "/api/tools/generate_barcode": {
+      "post": {
+        "operationId": "generateBarcode",
+        "summary": "Generate Code128, EAN-13, UPC-A, Code39, DataMatrix, or PDF417 barcodes",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                  "text": { "type": "string" },
+                  "bcid": { "type": "string", "enum": ["code128", "ean13", "upca", "code39", "datamatrix", "pdf417"] },
+                  "format": { "type": "string", "enum": ["png", "svg"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Generated barcode metadata and download URL" }
+        }
+      }
+    },
+    "/api/tools/inspect_image": {
+      "post": {
+        "operationId": "inspectImage",
+        "summary": "Inspect image format, dimensions, alpha, colorspace, and optimization advice",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "imageUrl": { "type": "string" },
+                  "imageBase64": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Image telemetry JSON" }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,25 @@
 # ImageForge MCP
 
+[![Run on Apify Store](https://img.shields.io/badge/Apify%20Store-Run%20ImageForge%20MCP-00A859?style=for-the-badge&logo=apify)](https://apify.com/juicy_attic/imageforge-mcp)
+[![MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-5144DC?style=for-the-badge)](https://apify.com/juicy_attic/imageforge-mcp)
+[![Commercial Support](https://img.shields.io/badge/PayPal-Commercial%20License-00457C?style=for-the-badge&logo=paypal)](https://paypal.me/maxmaudie0308)
+
+> **Hosted Cloud Endpoint (Live on Apify Store)**: [`https://apify.com/juicy_attic/imageforge-mcp`](https://apify.com/juicy_attic/imageforge-mcp) · **MCP URL**: `https://juicy-attic--imageforge-mcp.apify.actor/mcp` · **Studio Catalog**: [`https://maudie0308.github.io/max-ai-studio/`](https://maudie0308.github.io/max-ai-studio/)
+
 Resize product photos, strip EXIF, add watermarks, make Open Graph covers, and generate QR codes and barcodes from an AI agent or automation. ImageForge runs as an Apify Standby MCP server, a REST service for n8n and Make, or a batch Actor. Rendering uses Sharp, QRCode and bwip-js locally, with no image API key required.
+
+```json
+{
+  "mcpServers": {
+    "imageforge": {
+      "url": "https://juicy-attic--imageforge-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
+```
 
 ## Run a tool
 

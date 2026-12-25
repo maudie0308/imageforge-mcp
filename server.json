@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.maudie0308/imageforge-mcp",
+  "title": "ImageForge MCP",
+  "description": "Sharp WebP/AVIF/PNG/JPEG convert & watermark, 1200x630 OG cards, QR codes, barcodes, and image inspection.",
+  "websiteUrl": "https://apify.com/juicy_attic/imageforge-mcp",
+  "repository": {
+    "url": "https://github.com/maudie0308/imageforge-mcp",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://juicy-attic--imageforge-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format: Bearer <APIFY_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
